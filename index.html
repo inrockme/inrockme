@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INROCKME · Encuentra a los tuyos en tu ciudad</title>
+  <meta name="description" content="INROCKME conecta a jóvenes rockeros de tu ciudad: gente con quien escuchar rock, tocar en una banda e ir a conciertos.">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- TailwindCSS desde el CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0b0b0d',
+            coal: '#16161a',
+            ash: '#a1a1aa',
+            bone: '#f4f1ea',
+            amp: '#ff3b30',
+            gold: '#ffb020'
+          },
+          fontFamily: {
+            display: ['Anton', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Fondo del hero: si la imagen no está en la carpeta, se ve el degradado */
+    .hero-bg {
+      background-image:
+        linear-gradient(180deg, rgba(11,11,13,.55) 0%, rgba(11,11,13,.75) 60%, #0b0b0d 100%),
+        url("https://inrockme.github.io/inrockme/img/Todos%20en%20la%20calle.jpg"),
+        radial-gradient(circle at 20% 20%, #3a0d0b 0%, #0b0b0d 60%);
+      background-size: cover;
+      background-position: center;
+    }
+    .grain::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .img-fallback { background: linear-gradient(135deg, #2a0f0d, #16161a 60%); }
+    input:focus, select:focus, textarea:focus { outline: none; }
+  </style>
+</head>
+
+<body class="bg-ink text-bone font-sans antialiased">
+
+  <!-- ============ CABECERA ============ -->
+  <header id="top" class="fixed inset-x-0 top-0 z-50 bg-ink/80 backdrop-blur border-b border-white/5">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display text-2xl tracking-wide">IN<span class="text-amp">ROCK</span>ME</a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm text-ash">
+        <li><a href="#problema" class="hover:text-bone transition">El problema</a></li>
+        <li><a href="#como-funciona" class="hover:text-bone transition">Cómo funciona</a></li>
+        <li><a href="#lo-que-viene" class="hover:text-bone transition">Lo que viene</a></li>
+        <li><a href="#faq" class="hover:text-bone transition">Preguntas</a></li>
+      </ul>
+
+      <a href="#unete" class="hidden md:inline-flex items-center rounded-full bg-amp px-5 py-2 text-sm font-semibold text-white hover:bg-red-500 transition">Únete</a>
+
+      <button id="menuBtn" class="md:hidden p-2 -mr-2" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 bg-ink">
+      <ul class="px-4 py-4 space-y-3 text-base">
+        <li><a href="#problema" class="block py-1">El problema</a></li>
+        <li><a href="#como-funciona" class="block py-1">Cómo funciona</a></li>
+        <li><a href="#lo-que-viene" class="block py-1">Lo que viene</a></li>
+        <li><a href="#faq" class="block py-1">Preguntas</a></li>
+        <li><a href="#unete" class="mt-2 inline-flex rounded-full bg-amp px-5 py-2 font-semibold text-white">Únete</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero-bg grain relative min-h-[100svh] flex items-end md:items-center pt-24 pb-16">
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-4 py-1.5 text-xs sm:text-sm text-bone/90">
+          <span class="h-2 w-2 rounded-full bg-amp animate-pulse"></span>
+          La escena rock de tu ciudad en el Maresme y Barcelonés, en un solo sitio
+        </p>
+
+        <h1 class="mt-6 font-display uppercase leading-[0.95] text-5xl sm:text-7xl lg:text-8xl max-w-4xl">
+          No eres el único<br>que vive el <span class="text-amp">rock</span>.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg sm:text-xl text-bone/85">
+          INROCKME te conecta con gente de tu ciudad que escucha lo mismo que tú. Para hablar de música, montar una banda o tener con quién ir al próximo bolo.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#unete" class="inline-flex justify-center items-center rounded-full bg-amp px-8 py-4 text-base font-semibold text-white shadow-lg shadow-amp/30 hover:bg-red-500 transition">
+            Encuentra a los tuyos
+          </a>
+          <a href="#como-funciona" class="inline-flex justify-center items-center rounded-full border border-white/25 px-8 py-4 text-base font-semibold hover:bg-white/10 transition">
+            Cómo funciona
+          </a>
+        </div>
+
+        <p class="mt-6 text-sm text-ash">Gratis · Para mayores de 18 · Empezamos ciudad a ciudad</p>
+      </div>
+    </section>
+
+    <!-- ============ EL PROBLEMA ============ -->
+    <section id="problema" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-amp font-semibold uppercase tracking-widest text-sm">El problema</p>
+        <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl max-w-3xl leading-tight">Ser rockero joven hoy es estar a contracorriente</h2>
+        <p class="mt-5 max-w-2xl text-lg text-ash">
+          Hemos leído lo que cuentan jóvenes rockeros en foros y redes. Lo que más se repite no es la falta de salas: es la sensación de estar solo.
+        </p>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl bg-coal border border-white/5 p-6">
+            <div class="text-3xl">🎧</div>
+            <h3 class="mt-4 font-semibold text-lg">Nadie a tu alrededor lo escucha</h3>
+            <p class="mt-2 text-ash text-sm leading-relaxed">Tus amigos ponen reguetón y trap. Tú te guardas tus listas para no ser "el raro".</p>
+          </article>
+          <article class="rounded-2xl bg-coal border border-white/5 p-6">
+            <div class="text-3xl">🥁</div>
+            <h3 class="mt-4 font-semibold text-lg">No encuentras con quién tocar</h3>
+            <p class="mt-2 text-ash text-sm leading-relaxed">Publicas que buscas banda y no responde nadie de tu edad, tu estilo y tu zona.</p>
+          </article>
+          <article class="rounded-2xl bg-coal border border-white/5 p-6">
+            <div class="text-3xl">🎸</div>
+            <h3 class="mt-4 font-semibold text-lg">Tocas para tus amigos</h3>
+            <p class="mt-2 text-ash text-sm leading-relaxed">Muchas salas cobran por tocar, y al público le cuesta pagar por una banda que no conoce.</p>
+          </article>
+          <article class="rounded-2xl bg-coal border border-white/5 p-6">
+            <div class="text-3xl">🤘</div>
+            <h3 class="mt-4 font-semibold text-lg">No tienes con quién ir</h3>
+            <p class="mt-2 text-ash text-sm leading-relaxed">Los conciertos pequeños se anuncian en stories que desaparecen, y te da reparo ir solo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ¿TE RECONOCES? ============ -->
+    <section class="py-20 sm:py-28 bg-coal/60 border-y border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-amp font-semibold uppercase tracking-widest text-sm">¿Te reconoces?</p>
+        <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl leading-tight">INROCKME es para ti si eres…</h2>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Perfil 1 -->
+          <article class="group overflow-hidden rounded-3xl bg-ink border border-white/5">
+            <div class="img-fallback aspect-[4/5] overflow-hidden">
+              <img src="https://inrockme.github.io/inrockme/img/Lucia%202%20la%20rara%20de%20clase.png" alt="Joven tocando la guitarra eléctrica en su habitación" loading="lazy"
+                   class="h-full w-full object-cover object-top group-hover:scale-105 transition duration-700" onerror="this.remove()">
+            </div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-2xl">La que escucha rock sola</h3>
+              <p class="mt-3 text-ash leading-relaxed">Descubriste el rock por tu cuenta, aprendes con tutoriales y no tienes con quién compartirlo. Aquí encuentras gente de tu ciudad con tus mismos grupos.</p>
+            </div>
+          </article>
+
+          <!-- Perfil 2 -->
+          <article class="group overflow-hidden rounded-3xl bg-ink border border-white/5">
+            <div class="img-fallback aspect-[4/5] overflow-hidden">
+              <img src="https://inrockme.github.io/inrockme/img/Hugo%20el%20bateria%20sin%20banda.jpg" alt="Batería joven con las baquetas en la mano" loading="lazy"
+                   class="h-full w-full object-cover object-top group-hover:scale-105 transition duration-700" onerror="this.remove()">
+            </div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-2xl">El batería sin banda</h3>
+              <p class="mt-3 text-ash leading-relaxed">Tienes nivel y ganas, pero tus bandas se deshacen o nadie responde a tus anuncios. Aquí conectas con músicos cerca de ti.</p>
+            </div>
+          </article>
+
+          <!-- Perfil 3 -->
+          <article class="group overflow-hidden rounded-3xl bg-ink border border-white/5">
+            <div class="img-fallback aspect-[4/5] overflow-hidden">
+              <img src="https://inrockme.github.io/inrockme/img/Dani%20el%20emergente%20quemado.jpg" alt="Guitarrista joven sentado entre bastidores en una sala pequeña" loading="lazy"
+                   class="h-full w-full object-cover object-top group-hover:scale-105 transition duration-700" onerror="this.remove()">
+            </div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-2xl">La banda que empieza</h3>
+              <p class="mt-3 text-ash leading-relaxed">Tenéis temas propios pero cuesta conseguir bolos y público. Pronto podréis uniros a otras bandas, intercambiar conciertos entre ciudades y llenar salas.</p>
+            </div>
+          </article>
+
+          <!-- Perfil 4 -->
+          <article class="group overflow-hidden rounded-3xl bg-ink border border-white/5">
+            <div class="img-fallback aspect-[4/5] overflow-hidden">
+              <img src="https://inrockme.github.io/inrockme/img/Nerea%20la%20fan%20sin%20tribu.jpg" alt="Joven a la puerta de una sala de conciertos por la noche" loading="lazy"
+                   class="h-full w-full object-cover object-top group-hover:scale-105 transition duration-700" onerror="this.remove()">
+            </div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-2xl">La fan sin plan</h3>
+              <p class="mt-3 text-ash leading-relaxed">Te encanta el directo, pero no sabes qué bandas locales merecen la pena ni con quién ir. Aquí tienes agenda y compañía.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section id="como-funciona" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="text-amp font-semibold uppercase tracking-widest text-sm">Cómo funciona</p>
+          <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl leading-tight">Tu tribu, en tres pasos</h2>
+          <p class="mt-5 text-lg text-ash">Empezamos por lo más importante: que dejes de sentirte el único.</p>
+
+          <ol class="mt-10 space-y-8">
+            <li class="flex gap-5">
+              <span class="shrink-0 font-display text-4xl text-amp leading-none w-10">01</span>
+              <div>
+                <h3 class="font-semibold text-lg">Cuéntanos qué escuchas</h3>
+                <p class="mt-1 text-ash">Tus cinco grupos favoritos, tu ciudad y qué buscas: hablar de música, tocar o ir a conciertos.</p>
+              </div>
+            </li>
+            <li class="flex gap-5">
+              <span class="shrink-0 font-display text-4xl text-amp leading-none w-10">02</span>
+              <div>
+                <h3 class="font-semibold text-lg">Te presentamos a tu tribu</h3>
+                <p class="mt-1 text-ash">Un grupo pequeño de 4 a 6 personas de tu ciudad con gustos parecidos a los tuyos.</p>
+              </div>
+            </li>
+            <li class="flex gap-5">
+              <span class="shrink-0 font-display text-4xl text-amp leading-none w-10">03</span>
+              <div>
+                <h3 class="font-semibold text-lg">Quedáis en persona</h3>
+                <p class="mt-1 text-ash">Os proponemos un primer plan sencillo: un concierto local, una jam o unas cañas.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="relative">
+          <div class="img-fallback aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-3xl border border-white/5">
+            <img src="https://inrockme.github.io/inrockme/img/Todos%20en%20casa.jpg" alt="Grupo de jóvenes rockeros reunidos" loading="lazy" class="h-full w-full object-cover"
+                 onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://inrockme.github.io/inrockme/img/Todos%20en%20la%20calle.jpg';}else{this.remove();}">
+          </div>
+          <div class="absolute -bottom-6 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-xs rounded-2xl bg-bone text-ink p-5 shadow-2xl">
+            <p class="font-display uppercase text-xl">Amistad, no citas</p>
+            <p class="mt-1 text-sm text-zinc-700">INROCKME es para hacer amigos y escena. Grupos moderados y con normas de convivencia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LO QUE VIENE ============ -->
+    <section id="lo-que-viene" class="py-20 sm:py-28 bg-coal/60 border-y border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="text-amp font-semibold uppercase tracking-widest text-sm">Lo que viene</p>
+        <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl leading-tight max-w-3xl">Primero la comunidad. Después, toda la escena.</h2>
+        <p class="mt-5 max-w-2xl text-lg text-ash">Cada fase se activa cuando la anterior funciona. Tú decides con nosotros qué llega antes.</p>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl border-2 border-amp bg-amp/10 p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amp">Fase 1 · Ahora</p>
+            <h3 class="mt-2 font-display uppercase text-2xl">Comunidad</h3>
+            <ul class="mt-4 space-y-2 text-sm text-bone/90">
+              <li>• Radar de afinidad musical</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-ink p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ash">Fase 2</p>
+            <h3 class="mt-2 font-display uppercase text-2xl">Músicos</h3>
+            <ul class="mt-4 space-y-2 text-sm text-ash">
+              <li>• Matching de músicos</li>
+              <li>• Banquillo de sustitutos</li>
+              <li>• Colectivo de bandas</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-ink p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ash">Fase 3</p>
+            <h3 class="mt-2 font-display uppercase text-2xl">Público</h3>
+            <ul class="mt-4 space-y-2 text-sm text-ash">
+              <li>• Agenda de la escena local</li>
+              <li>• Intercambio entre ciudades</li>
+              <li>• "Vamos juntos" a conciertos</li>
+            </ul>
+          </article>
+          <article class="rounded-2xl border border-white/10 bg-ink p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-ash">Fase 4</p>
+            <h3 class="mt-2 font-display uppercase text-2xl">Ampliación</h3>
+            <ul class="mt-4 space-y-2 text-sm text-ash">
+              <li>• Cadenas de grabación</li>
+              <li>• Rock de tarde</li>
+              <li>• Doble cartel</li>
+              <li>• Escenarios fuera de la sala</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMULARIO ============ -->
+    <section id="unete" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <p class="text-amp font-semibold uppercase tracking-widest text-sm">Únete</p>
+          <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl leading-tight">Encuentra a los tuyos</h2>
+          <p class="mt-5 text-lg text-ash">Rellena el formulario en dos minutos. Te avisaremos cuando INROCKME llegue a tu ciudad y te presentaremos a tu tribu.</p>
+
+          <div class="mt-10 rounded-2xl bg-coal border border-white/5 p-6">
+            <p class="font-semibold">¿Tienes una sala, un local de ensayo o una banda?</p>
+            <p class="mt-2 text-sm text-ash">Escríbenos también desde el formulario. Buscamos aliados para cada ciudad.</p>
+            <a href="mailto:contact@inrockme.com" class="mt-4 inline-flex items-center gap-2 text-amp font-semibold hover:underline">contact@inrockme.com</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <form id="joinForm" class="rounded-3xl bg-coal border border-white/5 p-6 sm:p-8 space-y-6" novalidate>
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label for="nombre" class="block text-sm font-medium">Nombre *</label>
+                <input id="nombre" name="nombre" type="text" required autocomplete="given-name"
+                       class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 focus:border-amp">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium">Email *</label>
+                <input id="email" name="email" type="email" required autocomplete="email"
+                       class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 focus:border-amp">
+              </div>
+              <div>
+                <label for="ciudad" class="block text-sm font-medium">Ciudad *</label>
+                <input id="ciudad" name="ciudad" type="text" required placeholder="Ej.: Valencia"
+                       class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 placeholder:text-zinc-600 focus:border-amp">
+              </div>
+              <div>
+                <label for="perfil" class="block text-sm font-medium">¿Qué te describe mejor? *</label>
+                <select id="perfil" name="perfil" required
+                        class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 focus:border-amp">
+                  <option value="">Elige una opción</option>
+                  <option>Escucho rock y busco gente afín</option>
+                  <option>Toco un instrumento y busco banda</option>
+                  <option>Tengo banda</option>
+                  <option>Voy a conciertos y busco con quién ir</option>
+                  <option>Tengo una sala, local de ensayo o promotora</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="instrumento" class="block text-sm font-medium">Si tocas, ¿qué instrumento?</label>
+              <input id="instrumento" name="instrumento" type="text" placeholder="Guitarra, bajo, batería, voz…"
+                     class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 placeholder:text-zinc-600 focus:border-amp">
+            </div>
+
+            <div>
+              <label for="grupos" class="block text-sm font-medium">Tus 5 grupos o artistas favoritos *</label>
+              <input id="grupos" name="grupos" type="text" required placeholder="Ej.: Extremoduro, Arctic Monkeys, Foo Fighters…"
+                     class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 placeholder:text-zinc-600 focus:border-amp">
+            </div>
+
+            <fieldset>
+              <legend class="block text-sm font-medium">¿Qué buscas? (elige las que quieras)</legend>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="busco" value="Hablar de música" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-white/15 px-4 py-2 text-sm peer-checked:bg-amp peer-checked:border-amp peer-focus-visible:ring-2 peer-focus-visible:ring-amp">Hablar de música</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="busco" value="Gente con quien tocar" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-white/15 px-4 py-2 text-sm peer-checked:bg-amp peer-checked:border-amp peer-focus-visible:ring-2 peer-focus-visible:ring-amp">Gente con quien tocar</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="busco" value="Ir a conciertos acompañado" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-white/15 px-4 py-2 text-sm peer-checked:bg-amp peer-checked:border-amp peer-focus-visible:ring-2 peer-focus-visible:ring-amp">Ir a conciertos acompañado</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="busco" value="Conseguir bolos" class="peer sr-only">
+                  <span class="inline-block rounded-full border border-white/15 px-4 py-2 text-sm peer-checked:bg-amp peer-checked:border-amp peer-focus-visible:ring-2 peer-focus-visible:ring-amp">Conseguir bolos</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="mensaje" class="block text-sm font-medium">¿Algo más que quieras contarnos? ¿En que fase del proyecto estás interesad@?</label>
+              <textarea id="mensaje" name="mensaje" rows="4"
+                        class="mt-2 w-full rounded-xl bg-ink border border-white/10 px-4 py-3 focus:border-amp"></textarea>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <label class="flex items-start gap-3">
+                <input id="edad" name="mayor_de_18" type="checkbox" required value="Sí" class="mt-1 h-4 w-4 accent-amp">
+                <span>Confirmo que tengo 18 años o más. *</span>
+              </label>
+              <label class="flex items-start gap-3">
+                <input id="privacidad" name="acepta_privacidad" type="checkbox" required value="Sí" class="mt-1 h-4 w-4 accent-amp">
+                <span>Acepto que INROCKME use estos datos para contactarme y presentarme a otras personas con gustos parecidos. *
+                  <details class="mt-1 text-ash">
+                    <summary class="cursor-pointer underline">Ver información de privacidad</summary>
+                    <p class="mt-2">Usamos tus datos solo para formar grupos en tu ciudad y avisarte de novedades de INROCKME. No los vendemos ni los cedemos a terceros. Puedes pedir que los borremos en cualquier momento escribiendo a contact@inrockme.com.</p>
+                  </details>
+                </span>
+              </label>
+            </div>
+
+            <!-- Campo trampa contra spam: las personas no lo ven -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+            <p id="formError" class="hidden rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-300" role="alert"></p>
+
+            <button id="submitBtn" type="submit"
+                    class="w-full rounded-full bg-amp px-8 py-4 text-base font-semibold text-white hover:bg-red-500 transition disabled:opacity-60">
+              Quiero encontrar a mi tribu
+            </button>
+          </form>
+
+          <div id="formSuccess" class="hidden rounded-3xl bg-coal border border-amp/40 p-8 sm:p-10 text-center" role="status">
+            <div class="text-5xl">🤘</div>
+            <h3 class="mt-4 font-display uppercase text-3xl">¡Ya eres de la tribu!</h3>
+            <p class="mt-3 text-ash">Gracias por apuntarte. Te escribiremos en cuanto tengamos un grupo en tu ciudad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PREGUNTAS FRECUENTES ============ -->
+    <section id="faq" class="py-20 sm:py-28 bg-coal/60 border-t border-white/5">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <p class="text-amp font-semibold uppercase tracking-widest text-sm text-center">Preguntas</p>
+        <h2 class="mt-3 font-display uppercase text-4xl sm:text-5xl text-center">Lo que nos suelen preguntar</h2>
+
+        <div class="mt-12 divide-y divide-white/10 border-y border-white/10">
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-lg">
+              ¿Cuánto cuesta?
+              <span class="text-amp text-2xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-ash">Nada. Unirte a INROCKME y formar parte de una tribu es gratis.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-lg">
+              ¿Es una app de citas?
+              <span class="text-amp text-2xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-ash">No. INROCKME es para hacer amigos, tocar e ir a conciertos. Los grupos son pequeños, moderados y con normas de convivencia.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-lg">
+              ¿Tengo que tocar algún instrumento?
+              <span class="text-amp text-2xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-ash">No. Basta con que te guste el rock. Hay sitio para oyentes, músicos, bandas y fans.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-lg">
+              ¿Por qué solo mayores de 18?
+              <span class="text-amp text-2xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-ash">Porque queremos hacerlo bien. Abriremos INROCKME a menores cuando tengamos verificación de edad y moderación a la altura.</p>
+          </details>
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between font-semibold text-lg">
+              ¿Está disponible en mi ciudad?
+              <span class="text-amp text-2xl transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-ash">Empezamos ciudad a ciudad. Apúntate con la tuya: cuanta más gente se apunte desde una ciudad, antes llegaremos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="relative overflow-hidden rounded-3xl bg-amp px-6 py-14 sm:px-12 text-center">
+          <h2 class="font-display uppercase text-4xl sm:text-6xl text-white leading-tight">El rock no ha muerto.<br class="hidden sm:block"> Solo estaba disperso.</h2>
+          <a href="#unete" class="mt-8 inline-flex items-center rounded-full bg-ink px-8 py-4 font-semibold text-white hover:bg-black transition">Únete a INROCKME</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row gap-4 items-center justify-between text-sm text-ash">
+      <a href="#top" class="font-display text-xl tracking-wide text-bone">IN<span class="text-amp">ROCK</span>ME</a>
+      <a href="mailto:contact@inrockme.com" class="hover:text-bone">contact@inrockme.com</a>
+      <p>© <span id="year"></span> INROCKME</p>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN DEL FORMULARIO
+       Pega entre las comillas la dirección (endpoint) que recibe
+       los datos del formulario. Ejemplo:
+       const FORM_ENDPOINT = "https://formspree.io/f/abcdwxyz";
+       Mientras esté vacío, el formulario abrirá un correo a
+       contact@inrockme.com con los datos ya escritos.
+       ========================================================= */
+    const FORM_ENDPOINT = "";
+    const CONTACT_EMAIL = "contact@inrockme.com";
+
+    // Menú del móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Año del pie
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Formulario
+    const form = document.getElementById('joinForm');
+    const errorBox = document.getElementById('formError');
+    const successBox = document.getElementById('formSuccess');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    function validate() {
+      const required = [
+        ['nombre', 'Escribe tu nombre.'],
+        ['email', 'Escribe tu email.'],
+        ['ciudad', 'Dinos tu ciudad.'],
+        ['perfil', 'Elige qué te describe mejor.'],
+        ['grupos', 'Cuéntanos tus grupos favoritos.']
+      ];
+      for (const [id, msg] of required) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) { el.focus(); return msg; }
+      }
+      const email = document.getElementById('email');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { email.focus(); return 'Revisa tu email: parece que no es correcto.'; }
+      if (!document.getElementById('edad').checked) return 'Por ahora INROCKME es solo para mayores de 18.';
+      if (!document.getElementById('privacidad').checked) return 'Necesitamos que aceptes la información de privacidad.';
+      return '';
+    }
+
+    function buildSummary(data) {
+      const busco = data.getAll('busco').join(', ') || '—';
+      return [
+        'Nombre: ' + data.get('nombre'),
+        'Email: ' + data.get('email'),
+        'Ciudad: ' + data.get('ciudad'),
+        'Perfil: ' + data.get('perfil'),
+        'Instrumento: ' + (data.get('instrumento') || '—'),
+        'Grupos favoritos: ' + data.get('grupos'),
+        'Busca: ' + busco,
+        'Mensaje: ' + (data.get('mensaje') || '—'),
+        'Mayor de 18: Sí',
+        'Acepta privacidad: Sí'
+      ].join('\n');
+    }
+
+    function showSuccess() {
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+
+      const problem = validate();
+      if (problem) { showError(problem); return; }
+
+      const data = new FormData(form);
+      if (data.get('_gotcha')) return; // spam
+
+      // Sin endpoint: abrir el correo con los datos
+      if (!FORM_ENDPOINT) {
+        const subject = encodeURIComponent('Quiero unirme a INROCKME - ' + data.get('ciudad'));
+        const body = encodeURIComponent(buildSummary(data));
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + subject + '&body=' + body;
+        showSuccess();
+        return;
+      }
+
+      // Con endpoint: enviar los datos
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando…';
+      try {
+        data.set('busco', data.getAll('busco').join(', '));
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!res.ok) throw new Error('Respuesta ' + res.status);
+        showSuccess();
+      } catch (err) {
+        showError('No hemos podido enviar el formulario. Inténtalo de nuevo o escríbenos a ' + CONTACT_EMAIL + '.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Quiero encontrar a mi tribu';
+      }
+    });
+  </script>
+</body>
+</html>
